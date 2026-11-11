@@ -175,3 +175,46 @@ export function stockMesh(back: string): THREE.Mesh {
 
     return mesh;
 }
+
+/** How much each card adds to the stock's height: about a real card's, so a full deck stands a few cm tall. */
+export const CARD_THICKNESS = 0.0003;
+
+/**
+ * The stock lying on the table, its top facing +Y: the back on top of a pile as tall as `count` cards. The pile's
+ * edges are a box, its long sides lighter than the short ones, so that it reads as a pile even without lights.
+ * No back (the stock's last card turned, say) leaves the pile alone.
+ */
+export function stockPile(back: string | null, count: number): THREE.Group {
+    const pile = new THREE.Group();
+    pile.name = "stock";
+    const height = Math.max(count, 0) * CARD_THICKNESS;
+    if (height > 0) {
+        pile.add(stockSides(height));
+    }
+    if (null !== back) {
+        const top = stockMesh(back);
+        top.rotation.x = -Math.PI / 2;
+        top.position.y = height + 0.0002;
+        pile.add(top);
+    }
+
+    return pile;
+}
+
+function stockSides(height: number): THREE.Mesh {
+    const box = new THREE.BoxGeometry(CARD_WIDTH * 0.99, height, CARD_HEIGHT * 0.99);
+    // four vertices for each face: +X, −X, +Y, −Y, +Z, −Z
+    const colors: number[] = [];
+    for (const shade of [0.78, 0.78, 0.95, 0.6, 0.9, 0.9]) {
+        for (let i = 0; i < 4; i++) {
+            colors.push(shade, shade, shade * 0.96);
+        }
+    }
+    box.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    const sides = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ vertexColors: true }));
+    sides.name = "stock";
+    sides.position.y = height / 2;
+    sides.userData.ownGeometry = true;
+
+    return sides;
+}
