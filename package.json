@@ -1,6 +1,6 @@
 {
     "name": "@garak_/vr-cards",
-    "version": "0.2.0",
+    "version": "0.5.0",
     "description": "A card table in mixed reality for WebXR (Meta Quest browser): stage, hands, layouts, sign-in and realtime for a card game API, on Three.js",
     "keywords": [
         "webxr",
@@ -35,13 +35,13 @@
         "test": "vitest run"
     },
     "peerDependencies": {
-        "three": "^0.187.0"
+        "three": "^0.187.0 || ^0.188.0"
     },
     "devDependencies": {
         "@types/three": "^0.187.0",
-        "three": "^0.187.0",
-        "typescript": "^7.0.2",
-        "vite": "^8.3.8",
-        "vitest": "^5.1.0"
+        "three": "^0.188.0",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5",
+        "vitest": "^5.1.2"
     }
 }
